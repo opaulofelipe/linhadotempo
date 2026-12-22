@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>Quando? • Jogo de história</title>
+  <link rel="icon" href="./marca.svg">
+  <link rel="stylesheet" href="./estilo.css">
+  <script type="module" src="./jogo.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./marca.svg" width="32" height="36" alt="">Quando<span>?</span></div>
+    <nav>
+      <button class="text" data-do="help"><span class="help">?</span>Como jogar</button>
+      <button class="text" id="exit" data-do="exit" hidden>Sair</button>
+    </nav>
+  </header>
+  <main id="app"><p>Carregando perguntas…</p></main>
+  <footer><span id="status">Jogo de história</span><span id="foot"></span></footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="msg" role="status" hidden></div>
+  <noscript>Ative o JavaScript para jogar.</noscript>
+</body>
+</html>

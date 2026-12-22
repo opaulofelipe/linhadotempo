@@ -1,0 +1,15 @@
+[
+  {
+    "evento": "Invenção da pólvora na China",
+    "ano": 850,
+    "aproximado": true,
+    "categoria": "Invenção",
+    "nota": "O ano exato é desconhecido. Um texto chinês de cerca de 850 descreve uma mistura precursora da pólvora. Usamos essa data como referência."
+  },
+  {
+    "evento": "Chegada de Cristóvão Colombo às Américas",
+    "ano": 1492,
+    "categoria": "Navegação",
+    "nota": "Em outubro de 1492, a expedição chegou a Guanahani, nas atuais Bahamas. Ali, Colombo encontrou os taínos e deu à ilha o nome de San Salvador."
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "rules": {
+    "quando": {
+      "$code": {
+        ".write": "auth != null && root.child('quando').child($code).child('table').child('players').child('a').child('uid').val() == auth.uid && !newData.exists()",
+        "table": {
+          ".read": "auth != null",
+          ".write": "auth != null && !data.exists() && $code.matches(/^[A-Z2-9]{6}$/) && newData.child('players').child('a').child('uid').val() == auth.uid && newData.child('game').child('stage').val() == 'lobby'",
+          ".validate": "newData.hasChildren(['version','players','game']) && newData.child('players').hasChild('a')",
+          "version": {
+            ".validate": "newData.isString() && newData.val().length <= 64"
+          },
+          "players": {
+            "$slot": {
+              ".write": "auth != null && $slot != 'a' && ((!data.exists() && root.child('quando').child($code).child('table').child('game').child('stage').val() == 'lobby' && newData.child('uid').val() == auth.uid && root.child('quando').child($code).child('table').child('players').child('a').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('b').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('c').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('d').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('e').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('f').child('uid').val() != auth.uid) || (!newData.exists() && (data.child('uid').val() == auth.uid || root.child('quando').child($code).child('table').child('players').child('a').child('uid').val() == auth.uid)))",
+              ".validate": "$slot.matches(/^[a-f]$/) && newData.hasChildren(['uid','name']) && (root.child('quando').child($code).child('table').exists() || ($slot == 'a' && newData.child('uid').val() == auth.uid))",
+              "uid": {
+                ".validate": "newData.isString() && newData.val().length <= 128"
+              },
+              "name": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+              },
+              "ready": {
+                ".write": "auth != null && root.child('quando').child($code).child('table').child('game').child('stage').val() == 'play' && data.parent().child('uid').val() == auth.uid && newData.val() == root.child('quando').child($code).child('table').child('game').child('key').val() && data.val() != root.child('quando').child($code).child('table').child('game').child('key').val()",
+                ".validate": "newData.val() == root.child('quando').child($code).child('table').child('game').child('key').val() && newData.isString() && newData.parent().parent().parent().parent().child('slips').child(newData.val()).child($slot).exists()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "game": {
+            ".write": "auth != null && root.child('quando').child($code).child('table').child('players').child('a').child('uid').val() == auth.uid",
+            ".validate": "newData.hasChild('stage') && newData.child('stage').isString() && newData.child('stage').val().matches(/^(lobby|play|result|end)$/) && (!data.exists() || (data.child('stage').val() == 'lobby' && newData.child('stage').val() == 'play') || (data.child('stage').val() == 'play' && newData.child('stage').val() == 'result' && newData.child('key').val() == data.child('key').val() && (!root.child('quando').child($code).child('table').child('players').child('a').exists() || root.child('quando').child($code).child('table').child('players').child('a').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('b').exists() || root.child('quando').child($code).child('table').child('players').child('b').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('c').exists() || root.child('quando').child($code).child('table').child('players').child('c').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('d').exists() || root.child('quando').child($code).child('table').child('players').child('d').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('e').exists() || root.child('quando').child($code).child('table').child('players').child('e').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('f').exists() || root.child('quando').child($code).child('table').child('players').child('f').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val())) || (data.child('stage').val() == 'result' && (newData.child('stage').val() == 'play' || newData.child('stage').val() == 'end')) || (data.child('stage').val() == 'end' && newData.child('stage').val() == 'lobby'))"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "slips": {
+          ".write": "auth != null && root.child('quando').child($code).child('table').child('players').child('a').child('uid').val() == auth.uid && !newData.exists()",
+          "$key": {
+            ".read": "auth != null && $key == root.child('quando').child($code).child('table').child('game').child('key').val() && !(root.child('quando').child($code).child('table').child('players').child('a').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('b').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('c').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('d').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('e').child('uid').val() != auth.uid && root.child('quando').child($code).child('table').child('players').child('f').child('uid').val() != auth.uid) && (!root.child('quando').child($code).child('table').child('players').child('a').exists() || root.child('quando').child($code).child('table').child('players').child('a').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('b').exists() || root.child('quando').child($code).child('table').child('players').child('b').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('c').exists() || root.child('quando').child($code).child('table').child('players').child('c').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('d').exists() || root.child('quando').child($code).child('table').child('players').child('d').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('e').exists() || root.child('quando').child($code).child('table').child('players').child('e').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val()) && (!root.child('quando').child($code).child('table').child('players').child('f').exists() || root.child('quando').child($code).child('table').child('players').child('f').child('ready').val() == root.child('quando').child($code).child('table').child('game').child('key').val())",
+            "$slot": {
+              ".write": "auth != null && !data.exists() && root.child('quando').child($code).child('table').child('game').child('stage').val() == 'play' && root.child('quando').child($code).child('table').child('game').child('key').val() == $key && root.child('quando').child($code).child('table').child('players').child($slot).child('uid').val() == auth.uid",
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() != 0 && newData.val() >= -999999999 && newData.val() <= 999999999 && newData.parent().parent().parent().child('table').child('players').child($slot).child('ready').val() == $key"
+            }
+          }
+        }
+      }
+    }
+  }
+}
