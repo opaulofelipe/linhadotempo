@@ -2,26 +2,18 @@
 
 Jogo de história para 2 a 6 pessoas. Funciona no GitHub Pages com HTML, CSS, JavaScript e um arquivo JSON. O modo online utiliza Firebase Realtime Database e autenticação anônima. O modo **Jogar no mesmo aparelho** funciona sem configurar o Firebase.
 
-## 1. Configurar o Firebase
+## 1. Firebase do jogo
 
-1. Entre no [console do Firebase](https://console.firebase.google.com/) e selecione um projeto. Para manter o jogo separado de outros aplicativos, prefira um projeto novo.
-2. Abra **Authentication → Método de login** (ou **Sign-in method**). Se aparecer, clique em **Começar**. Selecione **Anônimo**, ative e salve. Não é necessário criar um cadastro para cada jogador.
-3. Abra **Realtime Database → Criar banco de dados**. Escolha uma região e comece no modo bloqueado. O jogo usa especificamente o Realtime Database.
-4. Na aba **Regras** desse banco, se ele for novo, cole todo o conteúdo de `database.rules.json` e clique em **Publicar**. Fazer upload desse arquivo no GitHub por si só não ativa as regras.
-5. Em **Visão geral do projeto**, adicione um aplicativo **Web** (ícone `</>`) ou use um aplicativo Web existente. O site será hospedado pelo GitHub Pages.
-6. Em **Configurações do projeto → Geral → Seus aplicativos**, selecione o aplicativo Web e procure o objeto `firebaseConfig` em **Configuração do SDK**.
-7. Abra `firebase-config.js` e preencha os valores correspondentes, mantendo o início `export const firebaseConfig =`. Em `databaseURL`, use a URL exata exibida na aba **Dados** do Realtime Database, inclusive o prefixo `https://`. Se o aplicativo foi registrado antes de criar o banco, talvez seja necessário copiar essa URL separadamente.
-8. Salve. Use apenas a configuração Web do cliente. Nunca inclua uma chave privada ou credenciais de conta de serviço no repositório.
+O [Quando?](https://opaulofelipe.github.io/linhadotempo/) usa o projeto `cinemabattle-6ecc7`, compartilhado com Cinema Battle e Ordene. A configuração Web e a URL do Realtime Database já estão em `firebase-config.js`. As salas ficam em `quando/CODIGO`. As regras do Cloud Firestore dos outros jogos permanecem independentes.
 
-**Se já usa o banco em outros jogos**, preserve as regras existentes. A chave `quando` deve ficar dentro de `rules`, ao lado das chaves dos outros aplicativos. Permissões amplas na raiz, como `".read": true` ou `".write": "auth != null"`, se estendem aos caminhos inferiores e comprometem o sigilo dos palpites. Se houver dúvida, use um banco separado com o arquivo de regras completo.
+1. Em [Authentication → Método de login](https://console.firebase.google.com/project/cinemabattle-6ecc7/authentication/providers), confira se **Anônimo** está ativo.
+2. Abra [Bancos de dados e armazenamento → Realtime Database](https://console.firebase.google.com/project/cinemabattle-6ecc7/database) e selecione o banco `cinemabattle-6ecc7-default-rtdb` na aba **Dados**.
+3. Na aba **Regras** do Realtime Database, confira se há um bloco `quando` dentro de `rules`. O arquivo [database.rules.json](./database.rules.json) contém as regras do jogo. Em um banco novo com as regras padrão, cole o arquivo inteiro no editor e clique em **Publicar**. O GitHub Pages não publica regras no Firebase.
+4. Se já houver outras regras personalizadas, preserve-as e integre somente o bloco `quando`. Permissões amplas de leitura e escrita na raiz se estendem às salas e podem comprometer o sigilo dos palpites. Não publique chaves privadas ou credenciais de conta de serviço no repositório.
 
-## 2. Publicar no GitHub Pages
+## 2. Publicação e teste
 
-1. Extraia o ZIP e envie os arquivos extraídos para a raiz do seu repositório. O arquivo `index.html` deve ficar diretamente na pasta publicada, junto dos outros arquivos.
-2. No GitHub, acesse **Settings → Pages → Build and deployment**.
-3. Em **Source**, selecione **Deploy from a branch**. Escolha a branch dos arquivos, normalmente `main`, e a pasta `/ (root)`. Clique em **Save**.
-4. Abra o endereço HTTPS informado pelo GitHub. Se chamar o repositório de `quando`, o endereço esperado na sua conta é [opaulofelipe.github.io/quando/](https://opaulofelipe.github.io/quando/).
-5. Para testar o modo online sozinho, use um navegador normal e uma janela anônima, ou dois aparelhos diferentes. Abas normais do mesmo navegador costumam compartilhar o mesmo usuário do Firebase.
+O GitHub Pages serve a raiz da branch `main`. Para testar, abra [o jogo](https://opaulofelipe.github.io/linhadotempo/) em dois aparelhos ou em uma janela comum e outra anônima. Crie uma sala e use o código no segundo navegador. Duas abas comuns podem compartilhar a mesma identidade.
 
 Não há etapa de compilação. Para testar antes de publicar, abra o Terminal na pasta dos arquivos, execute `python3 -m http.server 8000` e visite [localhost:8000](http://localhost:8000). O jogo carrega módulos e o JSON por HTTP. Abrir o HTML diretamente pelo Finder pode bloquear o carregamento.
 
