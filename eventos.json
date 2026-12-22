@@ -11,5 +11,239 @@
     "ano": 1492,
     "categoria": "Navegação",
     "nota": "Em outubro de 1492, a expedição chegou a Guanahani, nas atuais Bahamas. Ali, Colombo encontrou os taínos e deu à ilha o nome de San Salvador."
+  },
+  {
+    "evento": "Primeira edição registrada dos Jogos Olímpicos da Antiguidade",
+    "ano": 776,
+    "ac": true,
+    "categoria": "Esporte",
+    "nota": "O primeiro campeão conhecido foi Corebo, de Élis. Ele venceu uma corrida que ia de uma ponta à outra do estádio de Olímpia."
+  },
+  {
+    "evento": "Conquista da Babilônia por Ciro, o Grande",
+    "ano": 539,
+    "ac": true,
+    "categoria": "História",
+    "nota": "A cidade, situada no atual Iraque, passou ao domínio persa. A conquista pôs fim ao Império Neobabilônico."
+  },
+  {
+    "evento": "Batalha de Maratona, entre gregos e persas",
+    "ano": 490,
+    "ac": true,
+    "categoria": "História",
+    "nota": "Atenienses e seus aliados de Plateia derrotaram as tropas de Dario I na planície de Maratona, perto de Atenas."
+  },
+  {
+    "evento": "Condenação de Sócrates à morte",
+    "ano": 399,
+    "ac": true,
+    "categoria": "Filosofia",
+    "nota": "Um júri de Atenas condenou o filósofo por impiedade e por corromper os jovens. Sócrates morreu ao beber cicuta."
+  },
+  {
+    "evento": "Unificação da China sob o primeiro imperador Qin",
+    "ano": 221,
+    "ac": true,
+    "categoria": "História",
+    "nota": "Após conquistar os reinos rivais, Qin Shi Huang adotou o título de primeiro imperador e padronizou pesos e medidas."
+  },
+  {
+    "evento": "Assassinato de Júlio César em Roma",
+    "ano": 44,
+    "ac": true,
+    "categoria": "História",
+    "nota": "Em 15 de março, os chamados idos de março, um grupo de senadores atacou César durante uma reunião. Bruto e Cássio estavam entre os conspiradores."
+  },
+  {
+    "evento": "Erupção do Vesúvio que soterrou Pompeia",
+    "ano": 79,
+    "categoria": "Natureza",
+    "nota": "A erupção atingiu também Herculano. Em Pompeia, as cinzas preservaram até inscrições que os moradores haviam deixado nas paredes."
+  },
+  {
+    "evento": "Hégira de Maomé, de Meca para Medina",
+    "ano": 622,
+    "categoria": "Religião",
+    "nota": "A migração de Maomé e seus seguidores marca o início da contagem dos anos no calendário islâmico."
+  },
+  {
+    "evento": "Batalha de Hastings e vitória de Guilherme, o Conquistador",
+    "ano": 1066,
+    "categoria": "História",
+    "nota": "Haroldo II, rei da Inglaterra, morreu na batalha. Guilherme, duque da Normandia, foi coroado rei no Natal daquele mesmo ano."
+  },
+  {
+    "evento": "Temujin recebe o título de Gêngis Khan",
+    "ano": 1206,
+    "categoria": "História",
+    "nota": "Após unir as tribos mongóis, Temujin foi proclamado líder em uma grande assembleia. A reunião marcou a fundação do Império Mongol."
+  },
+  {
+    "evento": "Passagem de Mansa Musa, imperador do Mali, pelo Cairo",
+    "ano": 1324,
+    "categoria": "África",
+    "nota": "A caminho de Meca, o imperador distribuiu e gastou tanto ouro no Cairo que o metal perdeu valor no mercado local."
+  },
+  {
+    "evento": "Impressão do Jikji com tipos móveis de metal na Coreia",
+    "ano": 1377,
+    "categoria": "Tecnologia",
+    "nota": "O Jikji reúne ensinamentos budistas. Seu segundo volume é o livro mais antigo que chegou até nós impresso com tipos móveis de metal."
+  },
+  {
+    "evento": "Conquista de Constantinopla pelos otomanos",
+    "ano": 1453,
+    "categoria": "História",
+    "nota": "As tropas do sultão Mehmed II tomaram a cidade após semanas de cerco. A queda da capital encerrou o Império Bizantino."
+  },
+  {
+    "evento": "Fundação da cidade do Rio de Janeiro",
+    "ano": 1565,
+    "categoria": "Brasil",
+    "nota": "Estácio de Sá fundou São Sebastião do Rio de Janeiro em 1º de março, entre os morros Cara de Cão e Pão de Açúcar, na atual Urca."
+  },
+  {
+    "evento": "Primeiro pedido de patente de um telescópio",
+    "ano": 1608,
+    "categoria": "Invenção",
+    "nota": "O fabricante de lentes Hans Lipperhey apresentou o pedido nos Países Baixos. No ano seguinte, Galileu construiu sua própria versão do instrumento."
+  },
+  {
+    "evento": "Publicação da obra Principia, de Isaac Newton",
+    "ano": 1687,
+    "categoria": "Física",
+    "nota": "No livro, Newton apresentou as três leis do movimento e a lei da gravitação universal. A mesma teoria explicava a queda de um objeto e a órbita da Lua."
+  },
+  {
+    "evento": "Primeiro teste da vacina de Edward Jenner contra a varíola",
+    "ano": 1796,
+    "categoria": "Medicina",
+    "nota": "Jenner mostrou que a varíola bovina podia proteger contra a varíola humana. A palavra “vacina” vem do latim vacca, que significa “vaca”."
+  },
+  {
+    "evento": "Alessandro Volta anuncia a invenção da pilha elétrica",
+    "ano": 1800,
+    "categoria": "Invenção",
+    "nota": "Em carta à Royal Society, Volta descreveu como obter uma corrente elétrica contínua com discos de metais diferentes e camadas de material úmido."
+  },
+  {
+    "evento": "Declaração de independência do Haiti",
+    "ano": 1804,
+    "categoria": "Américas",
+    "nota": "Em 1º de janeiro, Jean-Jacques Dessalines proclamou a independência da antiga colônia francesa de Saint-Domingue, após uma revolução liderada por pessoas escravizadas."
+  },
+  {
+    "evento": "Proclamação da Independência do Brasil",
+    "ano": 1822,
+    "categoria": "Brasil",
+    "nota": "Em 7 de setembro, às margens do Ipiranga, em São Paulo, o príncipe regente Dom Pedro declarou a ruptura política com Portugal."
+  },
+  {
+    "evento": "Primeira publicação de A origem das espécies, de Charles Darwin",
+    "ano": 1859,
+    "categoria": "Biologia",
+    "nota": "Darwin explicou como características hereditárias que favorecem a sobrevivência e a reprodução podem se tornar mais comuns ao longo das gerações."
+  },
+  {
+    "evento": "Primeira ligação telefônica de Alexander Graham Bell para Thomas Watson",
+    "ano": 1876,
+    "categoria": "Invenção",
+    "nota": "Em 10 de março, Bell pediu pelo telefone que Watson fosse até ele. O assistente ouviu a frase em outro cômodo."
+  },
+  {
+    "evento": "Assinatura da Lei Áurea",
+    "ano": 1888,
+    "categoria": "Brasil",
+    "nota": "A lei assinada pela princesa Isabel em 13 de maio tinha apenas dois artigos. O primeiro aboliu a escravidão no Brasil e o segundo revogou as disposições contrárias."
+  },
+  {
+    "evento": "Descoberta dos raios X por Wilhelm Röntgen",
+    "ano": 1895,
+    "categoria": "Física",
+    "nota": "Ao investigar uma radiação até então desconhecida, Röntgen conseguiu registrar os ossos da mão de sua esposa e o anel que ela usava."
+  },
+  {
+    "evento": "Voo de 60 metros do 14-Bis em Paris",
+    "ano": 1906,
+    "categoria": "Aviação",
+    "nota": "Em 23 de outubro, Santos Dumont decolou no Campo de Bagatelle diante do público. Em novembro, conseguiu percorrer 220 metros com o mesmo avião."
+  },
+  {
+    "evento": "Descoberta da penicilina por Alexander Fleming",
+    "ano": 1928,
+    "categoria": "Medicina",
+    "nota": "Fleming notou que as bactérias não cresciam ao redor de um fungo que havia contaminado uma de suas placas de laboratório."
+  },
+  {
+    "evento": "Estreia mundial de Branca de Neve e os Sete Anões, da Disney",
+    "ano": 1937,
+    "categoria": "Cinema",
+    "nota": "O primeiro longa-metragem de animação dos estúdios Disney estreou em 21 de dezembro, no cinema Carthay Circle, em Los Angeles."
+  },
+  {
+    "evento": "Primeiro título do Brasil na Copa do Mundo masculina de futebol",
+    "ano": 1958,
+    "categoria": "Futebol",
+    "nota": "Na final, o Brasil venceu a anfitriã Suécia por 5 a 2. Pelé, com apenas 17 anos, marcou dois gols."
+  },
+  {
+    "evento": "Inauguração de Brasília como capital federal",
+    "ano": 1960,
+    "categoria": "Brasil",
+    "nota": "Em 21 de abril, durante o governo de Juscelino Kubitschek, Brasília assumiu a função de capital que até então cabia ao Rio de Janeiro."
+  },
+  {
+    "evento": "Primeiro pouso de seres humanos na Lua",
+    "ano": 1969,
+    "categoria": "Espaço",
+    "nota": "Neil Armstrong e Buzz Aldrin desceram à superfície no módulo Eagle. O terceiro astronauta da Apollo 11, Michael Collins, permaneceu em órbita lunar."
+  },
+  {
+    "evento": "Lançamento do Cup Noodles no Japão",
+    "ano": 1971,
+    "categoria": "Alimentação",
+    "nota": "A Nissin lançou o macarrão instantâneo em um copo que servia de embalagem, recipiente de preparo e tigela para comer."
+  },
+  {
+    "evento": "Primeira edição do Rock in Rio",
+    "ano": 1985,
+    "categoria": "Música",
+    "nota": "O festival durou dez dias. A primeira Cidade do Rock foi montada em Jacarepaguá, perto do Riocentro, e recebeu bandas como Queen e Iron Maiden."
+  },
+  {
+    "evento": "Primeira proposta da World Wide Web por Tim Berners-Lee",
+    "ano": 1989,
+    "categoria": "Invenção",
+    "nota": "No CERN, Berners-Lee propôs ligar documentos armazenados em computadores diferentes por meio de links. A internet já existia quando ele apresentou a ideia da Web."
+  },
+  {
+    "evento": "Posse de Nelson Mandela como presidente da África do Sul",
+    "ano": 1994,
+    "categoria": "Política",
+    "nota": "Em 10 de maio, em Pretória, Mandela tomou posse após a primeira eleição nacional do país em que adultos de todas as raças puderam votar."
+  },
+  {
+    "evento": "Publicação de Harry Potter e a Pedra Filosofal no Reino Unido",
+    "ano": 1997,
+    "categoria": "Literatura",
+    "nota": "A editora Bloomsbury publicou o primeiro livro da série de J. K. Rowling em 26 de junho. A adaptação para o cinema chegou quatro anos depois."
+  },
+  {
+    "evento": "Apresentação do primeiro iPhone por Steve Jobs",
+    "ano": 2007,
+    "categoria": "Tecnologia",
+    "nota": "Em São Francisco, Jobs apresentou o aparelho como a combinação de um iPod, um telefone e um dispositivo para acessar a internet."
+  },
+  {
+    "evento": "Lançamento de GTA V para PlayStation 3 e Xbox 360",
+    "ano": 2013,
+    "categoria": "Videogames",
+    "nota": "A primeira versão de Grand Theft Auto V chegou em 17 de setembro. O jogo permitia alternar entre Michael, Franklin e Trevor durante a campanha."
+  },
+  {
+    "evento": "Início da operação plena do Pix no Brasil",
+    "ano": 2020,
+    "categoria": "Cotidiano",
+    "nota": "Em 16 de novembro, o Banco Central abriu o sistema ao público em geral. As transferências podiam ser feitas em segundos, inclusive nos fins de semana."
   }
 ]
