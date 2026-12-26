@@ -35,12 +35,12 @@ export function proxima(game) {
     ? {stage:'play', order, index:index+1, scores, key:chave()}
     : {stage:'end', scores};
 }
-export function resultado(game, palpites, alvo) {
+export function resultado(game, palpites, alvo, individual=false) {
   const entries = Object.entries(palpites);
   if (!entries.length || entries.some(([,n]) => !anoValido(Math.abs(n)))) throw Error('Confira os palpites da rodada.');
-  const menor = Math.min(...entries.map(([,n]) => distancia(n,alvo)));
+  const menor = individual ? 0 : Math.min(...entries.map(([,n]) => distancia(n,alvo)));
   const melhores = entries.filter(([,n]) => distancia(n,alvo) === menor);
-  const pontos = Object.fromEntries(melhores.map(([id]) => [id, melhores.length === 1 ? 2 : 1]));
+  const pontos = Object.fromEntries(melhores.map(([id]) => [id, !individual && melhores.length === 1 ? 2 : 1]));
   const scores = Object.fromEntries(entries.map(([id]) => [id,(game.scores?.[id] || 0) + (pontos[id] || 0)]));
   return {...game, stage:'result', scores, palpites, pontos};
 }

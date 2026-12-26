@@ -1,6 +1,8 @@
 # Quando? • Em que ano?
 
-Jogo de história para 2 a 6 pessoas. Funciona no GitHub Pages com HTML, CSS, JavaScript e um arquivo JSON. O modo online utiliza Firebase Realtime Database e autenticação anônima. O modo **Jogar no mesmo aparelho** funciona sem configurar o Firebase.
+Jogo de história para 1 a 6 pessoas no mesmo aparelho ou 2 a 6 online. Funciona no GitHub Pages com HTML, CSS, JavaScript e um arquivo JSON. O modo online utiliza Firebase Realtime Database e autenticação anônima.
+
+Para jogar sozinho, escolha **Jogar offline**, preencha apenas o seu nome e toque em **Começar partida**. Ao confirmar cada palpite, você vê a resposta e a diferença em anos. O placar conta os acertos exatos do ano de referência. Para jogar em grupo no mesmo aparelho, use **Adicionar jogador** antes de começar. Nenhuma dessas opções exige configurar o Firebase.
 
 ## 1. Firebase do jogo
 

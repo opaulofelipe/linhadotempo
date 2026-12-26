@@ -15,6 +15,7 @@ const icon = id=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke
 const btn = (action,title,cls='',attrs='')=>`<button type="button" data-do="${action}" class="btn ${cls}" ${attrs}>${title}</button>`;
 const ruler = (n=50)=>`<div class="ruler" aria-hidden="true" style="--progress:${n}%"><i></i></div>`;
 const ids = ()=>slots.filter(id=>mesa.players[id]);
+const individual = ()=>!online && ids().length===1;
 const host = ()=>!online || online.eu==='a';
 const evento = g=>eventos[Number(g.order.split(',')[g.index])];
 const name = id=>esc(mesa.players[id].name);
@@ -47,9 +48,10 @@ function dialogo(titulo,html,acao,rotulo){
 }
 function ajuda(){
   dialogo('Como jogar',`
-   <p>Jogue com 2 a 6 pessoas. Compartilhe o código da sala ou passe o aparelho de mão em mão.</p>
+   <p>Jogue offline com 1 a 6 pessoas no mesmo aparelho ou online com 2 a 6 pessoas pelo código da sala.</p>
    <p>Digite o ano, escolha <b>a.C.</b> (antes de Cristo) ou <b>d.C.</b> (depois de Cristo) e confirme. Seu palpite fica travado. Não existe ano zero.</p>
-   <p>Quando todos confirmarem, os palpites aparecem juntos. Quem criou a sala revela a resposta e avança a rodada.</p>
+   <p><b>Sozinho</b>, você vê a resposta assim que confirma. O placar conta quantas vezes você acertou o ano de referência.</p>
+   <p><b>Em grupo</b>, os palpites aparecem juntos quando todos confirmam. Quem criou a partida revela a resposta e avança a rodada.</p>
    <p>Quem chegar mais perto ganha <b>2 pontos</b>. Se houver empate na menor distância, cada pessoa empatada recebe <b>1 ponto</b>. Isso também vale para acertos exatos.</p>
    <p>Cada evento aparece uma vez. Vence quem somar mais pontos.</p>`);
 }
@@ -57,7 +59,7 @@ function home(m='inicio'){
   modo=m;
   tela='';
   $('#exit').hidden=true;
-  $('#status').textContent='2 a 6 jogadores';
+  $('#status').textContent=m==='local'?'1 a 6 jogadores':'Online • 2 a 6 jogadores';
   $('#foot').textContent=eventos.length+(eventos.length===1?' rodada':' rodadas');
   const local=m==='local', entrar=m==='entrar';
   const title=local?'No mesmo aparelho':entrar?'Entrar na sala':'Jogar online';
@@ -65,15 +67,15 @@ function home(m='inicio'){
     <div class="poster"><h1>Em que <em class="hot">ano?</em></h1><img src="./templo.svg" alt="">${ruler()}</div>
     <div class="panel">
       <h2>${title}</h2>
-      <p class="sub">${local?'Um palpite por vez, sem espiar.':entrar?'Digite o código que você recebeu.':'Adivinhe o ano de cada acontecimento.'}</p>
+      <p class="sub">${local?'Digite seu nome para jogar sozinho ou adicione mais jogadores.':entrar?'Digite o código que você recebeu.':'Adivinhe o ano de cada acontecimento.'}</p>
       <form id="setup" class="stack">
-        ${local?`<div id="names">${campo(1,nome)}${campo(2)}</div><div class="row"><button type="button" class="text" data-do="add">+ Adicionar jogador</button><button type="button" class="text" hidden data-do="less">Remover</button></div>`:
+        ${local?`<div id="names">${campo(1,nome)}</div><div class="row"><button type="button" class="text" data-do="add">+ Adicionar jogador</button><button type="button" class="text" hidden data-do="less">Remover</button></div>`:
         `<label>Seu nome<input name="nome" placeholder="Como quer ser chamado?" autocomplete="nickname" maxlength="24" value="${esc(nome)}" required></label>`}
         ${entrar?`<label>Código da sala<input id="code" maxlength="6" placeholder="6 caracteres" autocomplete="off" autocapitalize="characters" value="${valido(convite)?esc(convite):''}" required></label>`:''}
         <button class="btn" type="submit">${local?'Começar partida':entrar?'Entrar na sala':'Criar sala'} ${icon('arrow')}</button>
         ${m==='inicio'?btn('join','Entrar com código','alt'):btn('back','Voltar','alt')}
       </form>
-      ${m==='inicio'?`<button data-do="local" class="text local">${icon('people')} Jogar no mesmo aparelho</button>`:''}
+      ${m==='inicio'?`<button data-do="local" class="text local">${icon('people')} Jogar offline · 1 a 6 jogadores</button>`:''}
     </div></section>`;
 }
 function campo(i,n=''){
@@ -132,25 +134,27 @@ function placar(g,palpites){
   const pessoas=ids();
   if(fim || g.stage==='result') pessoas.sort((a,b)=>g.scores[b]-g.scores[a]);
   const count=jogando ? pessoas.length-pendentes().length : pessoas.length;
-  const titulo=lobby?'Jogadores':fim?'Classificação':palpites?'Palpites':'Placar';
-  const hint=lobby?pessoas.length+' / 6':jogando&&!palpites?count+' de '+pessoas.length+' prontos':'Total';
+  const solo=individual();
+  const titulo=solo?(palpites?'Seu palpite':'Placar'):lobby?'Jogadores':fim?'Classificação':palpites?'Palpites':'Placar';
+  const hint=solo?'Acertos':lobby?pessoas.length+' / 6':jogando&&!palpites?count+' de '+pessoas.length+' prontos':'Total';
   return `<div class="row"><h3>${titulo}</h3><small>${hint}</small></div>`+pessoas.map((id,i)=>{
     const p=mesa.players[id], pts=g.scores?.[id]||0, bonus=g.pontos?.[id], pronto=p.ready===g.key;
     let info='';
     if(lobby) info=id==='a'?'Anfitrião':'Na sala';
-    if(jogando) info=pronto?'✓ Confirmado':'Pensando…';
+    if(jogando&&!solo) info=pronto?'✓ Confirmado':'Pensando…';
     if(palpites) info=`<strong class="date">${data(palpites[id])}</strong>`;
     if(g.stage==='result'){
       const d=distancia(evento(g).ano,palpites[id]);
       info+='<span class="difference">'+(d?d+(d===1?' ano':' anos')+' de diferença':evento(g).aproximado?'Na referência':'Acertou!')+'</span>';
     }
-    if(fim) info=pts===g.scores[pessoas[0]]?'1º lugar':'';
+    if(fim&&!solo) info=pts===g.scores[pessoas[0]]?'1º lugar':'';
+    const unidade=solo?'':pts===1?' pt':' pts';
     return `<div class="row player"><div class="user">
       <span class="avatar ${id}">${esc(Array.from(p.name)[0].toUpperCase())}</span>
       <div class="who">${name(id)}${online?.eu===id?' (você)':''}
       ${info?`<small class="${bonus||jogando&&pronto&&!palpites?'ok':''}">${info}</small>`:''}</div></div>
       ${lobby?(host() && id!=='a'?`<button class="remove" data-do="kick" data-id="${id}" aria-label="Remover ${name(id)}">×</button>`:''):
-        `<div class="pts">${bonus?`<span class="add">+${esc(bonus)}</span>`:''}${esc(pts)} pt${pts===1?'':'s'}</div>`}</div>`;
+        `<div class="pts">${bonus?`<span class="add">+${esc(bonus)}</span>`:''}${esc(pts)}${unidade}</div>`}</div>`;
     }).join('');
 }
 function controle(action,title,disabled=false){
@@ -166,6 +170,12 @@ function lobby(){
     ${host()&&ids().length<2?'<p class="wait">Falta mais uma pessoa para começar.</p>':''}`;
 }
 function final(g){
+  if(individual()){
+    const acertos=g.scores[slots[0]];
+    return `<div class="tag">Fim de jogo</div><h1 class="question">Você acertou ${acertos} de ${eventos.length}.</h1>
+      ${ruler(100)}
+      ${controle('again','Jogar novamente')}`;
+  }
   const max=Math.max(...ids().map(id=>g.scores[id]));
   const ganhadores=ids().filter(id=>g.scores[id]===max);
   const empate=ganhadores.length>1;
@@ -259,6 +269,7 @@ function confirmar(){
   const key=mesa.game.key;
   if(online) return online.confirmar(key,n);
   const id=pendentes()[0];
+  if(individual()) return mudar(resultado(mesa.game,{[id]:n},evento(mesa.game).ano,true));
   localPalpites[id]=n;
   mesa.players[id].ready=key;
   passar=pendentes().length>0;
@@ -297,8 +308,8 @@ function click(action,id){
     case 'add':case 'less':{
       const list=$('#names');
       if(action==='add'&&list.childElementCount<6) list.insertAdjacentHTML('beforeend',campo(list.childElementCount+1));
-      if(action==='less'&&list.childElementCount>2) list.lastElementChild.remove();
-      $('[data-do=less]').hidden=list.childElementCount===2;
+      if(action==='less'&&list.childElementCount>1) list.lastElementChild.remove();
+      $('[data-do=less]').hidden=list.childElementCount===1;
       $('[data-do=add]').disabled=list.childElementCount===6;
       return;
     }
